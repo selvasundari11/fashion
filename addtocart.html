@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fashion World</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+<style>
+    .shopping-cart-section {
+        font-family: 'Inter', sans-serif;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+        color: #1a1a1a;
+      }
+      
+      .main-header {
+        text-align: center;
+        font-size: 2rem;
+        margin-bottom: 40px;
+      }
+      
+      .sub-header {
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+      }
+      
+      .cart-container {
+        display: flex;
+        gap: 40px;
+        align-items: flex-start;
+      }
+      
+      /* Items List */
+      .cart-items {
+        flex: 2;
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+      }
+      
+      .cart-item {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      
+      .item-img img {
+        width: 150px;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 4px;
+      }
+      
+      .item-details {
+        flex-grow: 1;
+      }
+      
+      .item-details h3 {
+        margin: 0 0 5px 0;
+        font-size: 1.1rem;
+      }
+      
+      .item-details p {
+        color: #666;
+        font-size: 0.9rem;
+        margin-bottom: 15px;
+      }
+      
+      .quantity-controls {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      
+      .qty-btn {
+        border: 1px solid #ddd;
+        background: white;
+        width: 25px;
+        height: 25px;
+        cursor: pointer;
+      }
+      
+      .quantity-controls input {
+        width: 30px;
+        text-align: center;
+        border: 1px solid #ddd;
+        font-size: 0.9rem;
+      }
+      
+      .delete-icon {
+        color: #ff4d4d;
+        cursor: pointer;
+        margin-left: 10px;
+      }
+      
+      .item-price {
+        font-weight: bold;
+        font-size: 1.1rem;
+      }
+      
+      /* Price Breakdown Box */
+      .price-breakdown {
+        flex: 1;
+        min-width: 280px;
+      }
+      
+      .price-breakdown h3 {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+      
+      .summary-line {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+        color: #555;
+      }
+      
+      .total {
+        font-weight: bold;
+        color: #000;
+        font-size: 1.1rem;
+      }
+      
+      hr {
+        border: 0;
+        border-top: 1px solid #eee;
+        margin: 15px 0;
+      }
+      
+      /* Responsive Design */
+      @media (max-width: 900px) {
+        .cart-container {
+          flex-direction: column;
+        }
+        
+        .price-breakdown {
+          width: 100%;
+          border-top: 2px solid #eee;
+          padding-top: 30px;
+        }
+      }
+      
+      @media (max-width: 500px) {
+        .cart-item {
+          flex-direction: column;
+          text-align: center;
+        }
+        
+        .quantity-controls {
+          justify-content: center;
+        }
+      }
+</style>
+</head>
+<body>
+
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">
+                <img src="images/logo.png" alt="Fashion World Logo">
+            </div>
+
+            <ul class="nav-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="categories.html">Categories</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="contactus.html" class="lowercase">contact</a></li>
+          </ul>
+
+            <div class="nav-actions">
+              <a href="addtocart.html">
+                <i class="fa-solid fa-cart-shopping"></i>
+            </a>
+            
+                <div class="user-trigger">
+                  <i class="fa-regular fa-circle-user" id="userIcon"></i>
+                </div>
+              
+                <!-- Phone login modal -->
+                <div class="modal-overlay" id="phoneLoginModal">
+                  <div class="modal-card">
+                    <button class="close-btn" id="closePhoneModal">&times;</button>
+              
+                    <h1 class="welcome-text">Welcome to</h1>
+                    <h2 class="brand-text">Luxury Fashion World</h2>
+              
+                    <p class="instruction">Please Enter Your Mobile Number</p>
+              
+                    <div class="phone-input-container">
+                      <span class="phone-icon"><i class="fa-solid fa-phone"></i></span>
+                      <span class="country-code">+91</span>
+                      <div class="divider"></div>
+                      <input type="tel" placeholder="Mobile number" class="phone-field">
+                    </div>
+              
+                    <a href="#" class="use-email">Use E-Mail</a>
+              
+                    <p class="captcha-text">
+                      This site is protected by reCAPTCHA and the Google 
+                      <a href="#">Privacy Policy</a> and <a href="#">Terms of Service</a> apply. 
+                      On Clicking Continue, I agree to <a href="#">Terms of Service</a> & <a href="#">Privacy Policy</a>
+                    </p>
+              
+                    <button class="continue-btn">Continue</button>
+                  </div>
+                </div>
+              
+                <button class="login-btn" id="openLogin">Login</button>
+              
+                <!-- Username/password login modal -->
+                <div class="modal-overlay" id="accountLoginModal">
+                  <div class="modal-card">
+                    <button class="close-x" id="closeAccountModal">&times;</button>
+              
+                    <div class="login-header">
+                      <h1>LOGIN</h1>
+                      <p>How to I started lorem Ipsum dolor At?</p>
+                    </div>
+              
+                    <form class="auth-form">
+                      <div class="input-field">
+                        <i class="fa-regular fa-user"></i>
+                        <input type="text" placeholder="Username">
+                      </div>
+              
+                      <div class="input-field">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" placeholder="Password">
+                      </div>
+              
+                      <button type="submit" class="submit-auth-btn">Login</button>
+                    </form>
+              
+                    <div class="separator">
+                      <span>or continue with</span>
+                    </div>
+              
+                    <div class="social-container">
+                      <button class="social-btn">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google">
+                        Continue with google
+                      </button>
+                      <button class="social-btn">
+                        <i class="fa-brands fa-apple"></i>
+                        Continue with Apple
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+        </nav>
+    </header>
+
+<section class="shopping-cart-section">
+    <h1 class="main-header">Shopping Cart</h1>
+    <h2 class="sub-header">Your Cart</h2>
+  
+    <div class="cart-container">
+      <div class="cart-items">
+        <div class="cart-item">
+          <div class="item-img">
+            <img src="images/image1.png" alt="Wireless Headphones">
+          </div>
+          <div class="item-details">
+            <h3>Wireless Headphones</h3>
+            <p>Black, Noise Cancelling</p>
+            <div class="quantity-controls">
+              <button class="qty-btn">-</button>
+              <input type="text" value="1" readonly>
+              <button class="qty-btn">+</button>
+              <span class="delete-icon">🗑️</span>
+            </div>
+          </div>
+          <div class="item-price">$199.98</div>
+        </div>
+  
+        <div class="cart-item">
+          <div class="item-img">
+            <img src="images/image2.png" alt="Smartwatch">
+          </div>
+          <div class="item-details">
+            <h3>Smartwatch</h3>
+            <p>Silver, 42mm</p>
+            <div class="quantity-controls">
+              <button class="qty-btn">-</button>
+              <input type="text" value="1" readonly>
+              <button class="qty-btn">+</button>
+              <span class="delete-icon">🗑️</span>
+            </div>
+          </div>
+          <div class="item-price">$249.00</div>
+        </div>
+      </div>
+  
+      <div class="price-breakdown">
+        <h3>Price Breakdown</h3>
+        <div class="summary-line">
+          <span>Subtotal</span>
+          <span>$628.95</span>
+        </div>
+        <div class="summary-line">
+          <span>Tax (8%)</span>
+          <span>$50.32</span>
+        </div>
+        <div class="summary-line">
+          <span>Shipping</span>
+          <span>$15.00</span>
+        </div>
+        <hr>
+        <div class="summary-line total">
+          <span>Total</span>
+          <span>$694.27</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer class="footer">
+    <div class="footer-container">
+        <div class="footer-col brand">
+            <h3>LUXE.</h3>
+            <p>Premium fashion for the modern connoisseur. Elevate your style with our curated collections.</p>
+            <div class="socials">
+                <i class="fa-brands fa-facebook-f"></i>
+                <i class="fa-brands fa-instagram"></i>
+                <i class="fa-brands fa-twitter"></i>
+                <i class="fa-brands fa-linkedin-in"></i>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>Shop</h4>
+            <ul>
+                <li>Women</li>
+                <li>Men</li>
+                <li>Accessories</li>
+                <li>New Arrivals</li>
+                <li>Sale</li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Help</h4>
+            <ul>
+                <li>Customer Service</li>
+                <li>My Account</li>
+                <li>Find a Store</li>
+                <li>Shipping & Returns</li>
+                <li>FAQ</li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>About</h4>
+            <ul>
+                <li>Our Story</li>
+                <li>Careers</li>
+                <li>Corporate Responsibility</li>
+                <li>Press</li>
+            </ul>
+        </div>
+    </div>
+</footer>
+<script>
+    // Phone login (user icon)
+    const userIcon       = document.getElementById('userIcon');
+    const phoneModal     = document.getElementById('phoneLoginModal');
+    const closePhoneBtn  = document.getElementById('closePhoneModal');
+  
+    userIcon.addEventListener('click', () => {
+      phoneModal.classList.add('show');
+      document.body.style.overflow = 'hidden';
+    });
+  
+    closePhoneBtn.addEventListener('click', () => {
+      phoneModal.classList.remove('show');
+      document.body.style.overflow = 'auto';
+    });
+  
+    // Click outside to close phone modal
+    window.addEventListener('click', (e) => {
+      if (e.target === phoneModal) {
+        phoneModal.classList.remove('show');
+        document.body.style.overflow = 'auto';
+      }
+    });
+  
+    // Account login (Login button)
+    const openBtn        = document.getElementById('openLogin');
+    const accountModal   = document.getElementById('accountLoginModal');
+    const closeAccountBtn = document.getElementById('closeAccountModal');
+  
+    openBtn.addEventListener('click', () => {
+      accountModal.classList.add('show');
+      document.body.style.overflow = 'hidden';
+    });
+  
+    closeAccountBtn.addEventListener('click', () => {
+      accountModal.classList.remove('show');
+      document.body.style.overflow = 'auto';
+    });
+  
+    // Click outside to close account modal
+    window.addEventListener('click', (e) => {
+      if (e.target === accountModal) {
+        accountModal.classList.remove('show');
+        document.body.style.overflow = 'auto';
+      }
+    });
+
+
+  
+
+  </script>
+  
+</body>
+</html>

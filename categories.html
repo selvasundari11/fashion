@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fashion World</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+<style>
+    .clothing-layout {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+        font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+      
+      .filter-nav {
+        display: flex;
+        gap: 30px;
+        margin-bottom: 30px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #e5e5e5;
+      }
+      
+      .filter-nav span {
+        font-size: 16px;
+        font-weight: 500;
+        color: #666;
+        cursor: pointer;
+        padding-bottom: 8px;
+        position: relative;
+      }
+      
+      .filter-nav span.active {
+        color: #e74c3c;
+      }
+      
+      .filter-nav span.active::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: #e74c3c;
+      }
+      
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+        margin-bottom: 40px;
+      }
+      
+      .product-card {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        transition: all 0.3s ease;
+      }
+      
+      .product-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+      }
+      
+      .product-card img {
+        width: 100%;
+        height: 280px;
+        object-fit: cover;
+      }
+      
+      .product-info {
+        padding: 18px;
+        text-align: center;
+      }
+      
+      .product-info h3 {
+        margin: 0 0 8px 0;
+        font-size: 16px;
+        font-weight: 600;
+        color: #333;
+      }
+      
+      .price {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 700;
+        color: #000;
+      }
+      
+      .back-btn {
+        text-align: center;
+      }
+      
+      .back-btn button {
+        background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        border-radius: 25px;
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(255,107,107,0.4);
+        transition: all 0.3s ease;
+      }
+      
+      .back-btn button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(255,107,107,0.5);
+      }
+      
+      /* Responsive Design */
+      @media (max-width: 1024px) {
+        .product-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 20px;
+        }
+      }
+      
+      @media (max-width: 768px) {
+        .filter-nav {
+          gap: 20px;
+          flex-wrap: wrap;
+        }
+        
+        .product-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 18px;
+        }
+        
+        .product-card img {
+          height: 240px;
+        }
+      }
+      
+      @media (max-width: 480px) {
+        .clothing-layout {
+          padding: 15px;
+        }
+        
+        .filter-nav {
+          gap: 15px;
+        }
+        
+        .filter-nav span {
+          font-size: 14px;
+        }
+        
+        .product-grid {
+          grid-template-columns: 1fr;
+          gap: 15px;
+        }
+        
+        .product-card img {
+          height: 220px;
+        }
+      }
+     
+      
+</style>
+</head>
+<body>
+
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">
+                <img src="images/logo.png" alt="Fashion World Logo">
+            </div>
+
+            <ul class="nav-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="categories.html">Categories</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="contactus.html" class="lowercase">contact</a></li>
+          </ul>
+
+            <div class="nav-actions">
+              <a href="addtocart.html">
+                <i class="fa-solid fa-cart-shopping"></i>
+            </a>
+            
+                <div class="user-trigger">
+                  <i class="fa-regular fa-circle-user" id="userIcon"></i>
+                </div>
+              
+                <!-- Phone login modal -->
+                <div class="modal-overlay" id="phoneLoginModal">
+                  <div class="modal-card">
+                    <button class="close-btn" id="closePhoneModal">&times;</button>
+              
+                    <h1 class="welcome-text">Welcome to</h1>
+                    <h2 class="brand-text">Luxury Fashion World</h2>
+              
+                    <p class="instruction">Please Enter Your Mobile Number</p>
+              
+                    <div class="phone-input-container">
+                      <span class="phone-icon"><i class="fa-solid fa-phone"></i></span>
+                      <span class="country-code">+91</span>
+                      <div class="divider"></div>
+                      <input type="tel" placeholder="Mobile number" class="phone-field">
+                    </div>
+              
+                    <a href="#" class="use-email">Use E-Mail</a>
+              
+                    <p class="captcha-text">
+                      This site is protected by reCAPTCHA and the Google 
+                      <a href="#">Privacy Policy</a> and <a href="#">Terms of Service</a> apply. 
+                      On Clicking Continue, I agree to <a href="#">Terms of Service</a> & <a href="#">Privacy Policy</a>
+                    </p>
+              
+                    <button class="continue-btn">Continue</button>
+                  </div>
+                </div>
+              
+                <button class="login-btn" id="openLogin">Login</button>
+              
+                <!-- Username/password login modal -->
+                <div class="modal-overlay" id="accountLoginModal">
+                  <div class="modal-card">
+                    <button class="close-x" id="closeAccountModal">&times;</button>
+              
+                    <div class="login-header">
+                      <h1>LOGIN</h1>
+                      <p>How to I started lorem Ipsum dolor At?</p>
+                    </div>
+              
+                    <form class="auth-form">
+                      <div class="input-field">
+                        <i class="fa-regular fa-user"></i>
+                        <input type="text" placeholder="Username">
+                      </div>
+              
+                      <div class="input-field">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" placeholder="Password">
+                      </div>
+              
+                      <button type="submit" class="submit-auth-btn">Login</button>
+                    </form>
+              
+                    <div class="separator">
+                      <span>or continue with</span>
+                    </div>
+              
+                    <div class="social-container">
+                      <button class="social-btn">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google">
+                        Continue with google
+                      </button>
+                      <button class="social-btn">
+                        <i class="fa-brands fa-apple"></i>
+                        Continue with Apple
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+        </nav>
+    </header>
+
+<div class="clothing-layout">
+  
+    
+    <nav class="filter-nav">
+      <span class="active">All</span> 
+      <a href="modern.html" style="text-decoration: none;">
+        <span class="highlight">Modern</span>
+      </a>
+      <span>Traditional</span>
+      <span>Casual</span>
+      <span>Formals</span>
+    </nav>
+    
+
+  <!-- 12 Product Cards - 3x4 Grid exactly like screenshot -->
+  <div class="product-grid">
+    <!-- Row 1 -->
+    <div class="product-card">
+      <img src="images/Frame 2698.jpg" alt="Boy in orange outfit">
+      <div class="product-info">
+        <h3>T-shirt & Jean</h3>
+        <p class="price">$800</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img src="images/Frame 2799.jpg" alt="Woman in red outfit">
+      <div class="product-info">
+        <h3>Saree</h3>
+        <p class="price">$2000</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img src="images/Frame 2687.jpg" alt="Girl in denim outfit">
+      <div class="product-info">
+        <h3>T-shirt & Jean</h3>
+        <p class="price">$600</p>
+      </div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="product-card">
+      <img src="images/Frame 2663.jpg" alt="Woman in purple kurti">
+      <div class="product-info">
+        <h3>Kurti</h3>
+        <p class="price">$500</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img src="images/Frame 2663.jpg" alt="Woman in purple outfit">
+      <div class="product-info">
+        <h3>Kurti</h3>
+        <p class="price">$500</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img src="images/Frame 2799.jpg" alt="Woman in pink saree">
+      <div class="product-info">
+        <h3>Saree</h3>
+        <p class="price">$2000</p>
+      </div>
+    </div>
+
+    <!-- Row 3 -->
+    <div class="product-card">
+      <img src="images/Frame 2805.jpg" alt="Woman in white formal">
+      <div class="product-info">
+        <h3>Shoes</h3>
+        <p class="price">$1000</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img src="images/Frame 2698.jpg" alt="Boy in orange tshirt">
+      <div class="product-info">
+        <h3>T-shirt & Jean</h3>
+        <p class="price">$800</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img src="images/Frame 2808.jpg" alt="Boy in blue jacket">
+      <div class="product-info">
+        <h3>T-shirt & Jean</h3>
+        <p class="price">$800</p>
+      </div>
+    </div>
+
+    <!-- Row 4 - Bottom 3 cards -->
+    <div class="product-card">
+      <img src="images/Frame 2698.jpg" alt="Boy in orange casual">
+      <div class="product-info">
+        <h3>T-shirt & Jean</h3>
+        <p class="price">$800</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img src="images/Frame 2698.jpg" alt="Boy in jacket casual">
+      <div class="product-info">
+        <h3>T-shirt & Jean</h3>
+        <p class="price">$800</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img src="images/Frame 2808.jpg" alt="Boy in blue outfit">
+      <div class="product-info">
+        <h3>T-shirt & Jean</h3>
+        <p class="price">$800</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back Button -->
+  <div class="back-btn">
+    <button onclick="window.location.href='index.html'">← Back</button>
+  </div>
+</div>
+<footer class="footer">
+  <div class="footer-container">
+      <div class="footer-col brand">
+          <h3>LUXE.</h3>
+          <p>Premium fashion for the modern connoisseur. Elevate your style with our curated collections.</p>
+          <div class="socials">
+              <i class="fa-brands fa-facebook-f"></i>
+              <i class="fa-brands fa-instagram"></i>
+              <i class="fa-brands fa-twitter"></i>
+              <i class="fa-brands fa-linkedin-in"></i>
+          </div>
+      </div>
+      <div class="footer-col">
+          <h4>Shop</h4>
+          <ul>
+              <li>Women</li>
+              <li>Men</li>
+              <li>Accessories</li>
+              <li>New Arrivals</li>
+              <li>Sale</li>
+          </ul>
+      </div>
+      <div class="footer-col">
+          <h4>Help</h4>
+          <ul>
+              <li>Customer Service</li>
+              <li>My Account</li>
+              <li>Find a Store</li>
+              <li>Shipping & Returns</li>
+              <li>FAQ</li>
+          </ul>
+      </div>
+      <div class="footer-col">
+          <h4>About</h4>
+          <ul>
+              <li>Our Story</li>
+              <li>Careers</li>
+              <li>Corporate Responsibility</li>
+              <li>Press</li>
+          </ul>
+      </div>
+  </div>
+</footer>
+<script>
+  // Phone login (user icon)
+  const userIcon       = document.getElementById('userIcon');
+  const phoneModal     = document.getElementById('phoneLoginModal');
+  const closePhoneBtn  = document.getElementById('closePhoneModal');
+
+  userIcon.addEventListener('click', () => {
+    phoneModal.classList.add('show');
+    document.body.style.overflow = 'hidden';
+  });
+
+  closePhoneBtn.addEventListener('click', () => {
+    phoneModal.classList.remove('show');
+    document.body.style.overflow = 'auto';
+  });
+
+  // Click outside to close phone modal
+  window.addEventListener('click', (e) => {
+    if (e.target === phoneModal) {
+      phoneModal.classList.remove('show');
+      document.body.style.overflow = 'auto';
+    }
+  });
+
+  // Account login (Login button)
+  const openBtn        = document.getElementById('openLogin');
+  const accountModal   = document.getElementById('accountLoginModal');
+  const closeAccountBtn = document.getElementById('closeAccountModal');
+
+  openBtn.addEventListener('click', () => {
+    accountModal.classList.add('show');
+    document.body.style.overflow = 'hidden';
+  });
+
+  closeAccountBtn.addEventListener('click', () => {
+    accountModal.classList.remove('show');
+    document.body.style.overflow = 'auto';
+  });
+
+  // Click outside to close account modal
+  window.addEventListener('click', (e) => {
+    if (e.target === accountModal) {
+      accountModal.classList.remove('show');
+      document.body.style.overflow = 'auto';
+    }
+  });
+
+
+
+
+</script>
+
+</body>
+</html>

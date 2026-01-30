@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fashion World</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+<style>
+    /* Container and Typography */
+.contact-page {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #ffffff;
+    color: #333;
+  }
+  
+  .page-title {
+    font-size: 1.5rem;
+    margin-bottom: 50px;
+    color: #000;
+  }
+  
+  /* Card Styling */
+  .contact-card {
+    width: 100%;
+    max-width: 600px;
+    border: 1px solid #e0e0e0;
+    border-radius: 40px; /* High border radius as seen in image */
+    padding: 40px 60px;
+    background: #fff;
+  }
+  
+  .card-header h2 {
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+  }
+  
+  .blue-text {
+    color: #2563eb;
+  }
+  
+  .card-header p {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 40px;
+  }
+  
+  /* Form Elements */
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+  
+  .input-group {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .input-group label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #444;
+  }
+  
+  .input-group input, 
+  .input-group textarea {
+    border: none;
+    border-bottom: 1px solid #000;
+    padding: 8px 0;
+    outline: none;
+    font-size: 1rem;
+    background: transparent;
+    resize: none;
+  }
+  
+  /* Checkbox Styling */
+  .checkbox-group {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+    font-size: 0.9rem;
+  }
+  
+  .checkbox-group input {
+    cursor: pointer;
+  }
+  
+  /* Button Styling */
+  .submit-btn {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    margin-top: 10px;
+  }
+  
+  .submit-btn:hover {
+    background-color: #1d4ed8;
+  }
+  
+  /* Responsive Adjustments */
+  @media (max-width: 600px) {
+    .contact-card {
+      padding: 30px 25px;
+      border-radius: 25px;
+    }
+    
+    .page-title {
+      margin-bottom: 30px;
+    }
+    
+    .checkbox-group {
+      font-size: 0.8rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">
+                <img src="images/logo.png" alt="Fashion World Logo">
+            </div>
+
+            <ul class="nav-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="categories.html">Categories</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="contactus.html" class="lowercase">contact</a></li>
+          </ul>
+
+            <div class="nav-actions">
+              <a href="addtocart.html">
+                <i class="fa-solid fa-cart-shopping"></i>
+            </a>
+            
+                <div class="user-trigger">
+                  <i class="fa-regular fa-circle-user" id="userIcon"></i>
+                </div>
+              
+                <!-- Phone login modal -->
+                <div class="modal-overlay" id="phoneLoginModal">
+                  <div class="modal-card">
+                    <button class="close-btn" id="closePhoneModal">&times;</button>
+              
+                    <h1 class="welcome-text">Welcome to</h1>
+                    <h2 class="brand-text">Luxury Fashion World</h2>
+              
+                    <p class="instruction">Please Enter Your Mobile Number</p>
+              
+                    <div class="phone-input-container">
+                      <span class="phone-icon"><i class="fa-solid fa-phone"></i></span>
+                      <span class="country-code">+91</span>
+                      <div class="divider"></div>
+                      <input type="tel" placeholder="Mobile number" class="phone-field">
+                    </div>
+              
+                    <a href="#" class="use-email">Use E-Mail</a>
+              
+                    <p class="captcha-text">
+                      This site is protected by reCAPTCHA and the Google 
+                      <a href="#">Privacy Policy</a> and <a href="#">Terms of Service</a> apply. 
+                      On Clicking Continue, I agree to <a href="#">Terms of Service</a> & <a href="#">Privacy Policy</a>
+                    </p>
+              
+                    <button class="continue-btn">Continue</button>
+                  </div>
+                </div>
+              
+                <button class="login-btn" id="openLogin">Login</button>
+              
+                <!-- Username/password login modal -->
+                <div class="modal-overlay" id="accountLoginModal">
+                  <div class="modal-card">
+                    <button class="close-x" id="closeAccountModal">&times;</button>
+              
+                    <div class="login-header">
+                      <h1>LOGIN</h1>
+                      <p>How to I started lorem Ipsum dolor At?</p>
+                    </div>
+              
+                    <form class="auth-form">
+                      <div class="input-field">
+                        <i class="fa-regular fa-user"></i>
+                        <input type="text" placeholder="Username">
+                      </div>
+              
+                      <div class="input-field">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" placeholder="Password">
+                      </div>
+              
+                      <button type="submit" class="submit-auth-btn">Login</button>
+                    </form>
+              
+                    <div class="separator">
+                      <span>or continue with</span>
+                    </div>
+              
+                    <div class="social-container">
+                      <button class="social-btn">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google">
+                        Continue with google
+                      </button>
+                      <button class="social-btn">
+                        <i class="fa-brands fa-apple"></i>
+                        Continue with Apple
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+        </nav>
+    </header>
+
+<section class="contact-page">
+    <h1 class="page-title">Contact Us</h1>
+  
+    <div class="contact-card">
+      <div class="card-header">
+        <h2>Contact <span class="blue-text">Us</span></h2>
+        <p>Let's get in touch!</p>
+      </div>
+  
+      <form class="contact-form">
+        <div class="input-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+  
+        <div class="input-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+  
+        <div class="input-group">
+          <label for="message">contact</label>
+          <textarea id="message" name="message" rows="3"></textarea>
+        </div>
+  
+        <div class="checkbox-group">
+          <input type="checkbox" id="newsletter" name="newsletter">
+          <label for="newsletter">I would like to receive newsletter</label>
+        </div>
+  
+        <button type="submit" class="submit-btn">Submit</button>
+      </form>
+    </div>
+  </section>
+  <footer class="footer">
+    <div class="footer-container">
+        <div class="footer-col brand">
+            <h3>LUXE.</h3>
+            <p>Premium fashion for the modern connoisseur. Elevate your style with our curated collections.</p>
+            <div class="socials">
+                <i class="fa-brands fa-facebook-f"></i>
+                <i class="fa-brands fa-instagram"></i>
+                <i class="fa-brands fa-twitter"></i>
+                <i class="fa-brands fa-linkedin-in"></i>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>Shop</h4>
+            <ul>
+                <li>Women</li>
+                <li>Men</li>
+                <li>Accessories</li>
+                <li>New Arrivals</li>
+                <li>Sale</li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Help</h4>
+            <ul>
+                <li>Customer Service</li>
+                <li>My Account</li>
+                <li>Find a Store</li>
+                <li>Shipping & Returns</li>
+                <li>FAQ</li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>About</h4>
+            <ul>
+                <li>Our Story</li>
+                <li>Careers</li>
+                <li>Corporate Responsibility</li>
+                <li>Press</li>
+            </ul>
+        </div>
+    </div>
+</footer>
+<script>
+    // Phone login (user icon)
+    const userIcon       = document.getElementById('userIcon');
+    const phoneModal     = document.getElementById('phoneLoginModal');
+    const closePhoneBtn  = document.getElementById('closePhoneModal');
+  
+    userIcon.addEventListener('click', () => {
+      phoneModal.classList.add('show');
+      document.body.style.overflow = 'hidden';
+    });
+  
+    closePhoneBtn.addEventListener('click', () => {
+      phoneModal.classList.remove('show');
+      document.body.style.overflow = 'auto';
+    });
+  
+    // Click outside to close phone modal
+    window.addEventListener('click', (e) => {
+      if (e.target === phoneModal) {
+        phoneModal.classList.remove('show');
+        document.body.style.overflow = 'auto';
+      }
+    });
+  
+    // Account login (Login button)
+    const openBtn        = document.getElementById('openLogin');
+    const accountModal   = document.getElementById('accountLoginModal');
+    const closeAccountBtn = document.getElementById('closeAccountModal');
+  
+    openBtn.addEventListener('click', () => {
+      accountModal.classList.add('show');
+      document.body.style.overflow = 'hidden';
+    });
+  
+    closeAccountBtn.addEventListener('click', () => {
+      accountModal.classList.remove('show');
+      document.body.style.overflow = 'auto';
+    });
+  
+    // Click outside to close account modal
+    window.addEventListener('click', (e) => {
+      if (e.target === accountModal) {
+        accountModal.classList.remove('show');
+        document.body.style.overflow = 'auto';
+      }
+    });
+
+
+  
+
+  </script>
+  
+</body>
+</html>
